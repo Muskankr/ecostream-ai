@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>EcoStream AI Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-900 text-white min-h-screen">
+
+  <!-- Navbar -->
+  <div class="bg-gray-800 shadow-lg">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+      <h1 class="text-2xl font-bold text-green-400">EcoStream AI</h1>
+      <p class="text-gray-300">Live Environmental Monitoring</p>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="max-w-6xl mx-auto px-6 py-8">
+
+    <div class="flex justify-between items-center mb-6">
+      <h2 class="text-xl font-semibold">Real-Time Sensor Data</h2>
+      <span class="text-sm text-green-400 animate-pulse">Live Updating</span>
+    </div>
+
+    <div id="data" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="text-center text-gray-500 pb-6">
+    EcoStream AI • Hackathon Project
+  </div>
+
+  <script>
+    async function loadData() {
+      try {
+        const response = await fetch("http://localhost:8000/sensor");
+        const data = await response.json();
+
+        const container = document.getElementById("data");
+        container.innerHTML = "";
+
+        data.forEach(item => {
+          container.innerHTML += `
+            <div class="bg-gray-800 rounded-2xl p-6 shadow-lg border border-gray-700 hover:border-green-400 transition">
+
+              <h3 class="text-lg font-semibold mb-4 text-green-400">
+                ${item.location}
+              </h3>
+
+              <div class="space-y-3 text-gray-200">
+
+                <div class="flex justify-between">
+                  <span>Temperature</span>
+                  <span class="font-bold">${item.temperature}°C</span>
+                </div>
+
+                <div class="flex justify-between">
+                  <span>Humidity</span>
+                  <span class="font-bold">${item.humidity}%</span>
+                </div>
+
+                <div class="flex justify-between">
+                  <span>Air Quality</span>
+                  <span class="font-bold">${item.air_quality}</span>
+                </div>
+
+              </div>
+
+            </div>
+          `;
+        });
+
+      } catch (error) {
+        console.log(error);
+      }
+    }
+
+    loadData();
+
+    // Live refresh every 2 seconds
+    setInterval(loadData, 2000);
+  </script>
+
+</body>
+</html>
